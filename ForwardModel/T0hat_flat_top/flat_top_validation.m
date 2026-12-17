@@ -66,7 +66,7 @@ Xprobe = [xprobe(:), xprobe(:)];    % [N x 2] list of [x, y] points
 %% ---- Run forward model ---------------------------------------------------
 % ForwardModel("iso","iso",true): film/substrate conductivity types and a
 % third flag (TODO: document what 'true' enables).
-fm = ForwardModel("iso", "iso", true, false);
+fm = ForwardModel("iso", "iso", true, true);
 
 % Film args:      {k_in-plane}, {k_cross-plane (empty = isotropic)}, C, a, R, h
 % Substrate args: {k}, {}, C, a, R, [] (no thickness)
