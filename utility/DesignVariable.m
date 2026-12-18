@@ -72,6 +72,11 @@ classdef DesignVariable
             out = DesignVariable(expx, [], obj.rootLen, expx*obj.Jac);
         end
 
+        function out = log(obj)
+            logx = log(obj.value);
+            out = DesignVariable(logx, [], obj.rootLen, obj.Jac ./ obj.value);
+        end
+
         function out = size(obj)
             out = size(obj.value);
         end

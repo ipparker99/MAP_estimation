@@ -6,7 +6,7 @@ true_params = load("true_params.mat");
 indx = [1:14,16:29];
 T = (300:100:900)';
 N = length(T);
-Nsamp = 1e4;
+Nsamp = 1e4;z
 
 % Store the smallest HDI interval of the following posteriors that contains
 % the true diffusivities
