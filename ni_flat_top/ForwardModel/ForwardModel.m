@@ -161,6 +161,10 @@ classdef ForwardModel
                 [T0hat, T0hat_jac] = obj.T0hat_handle(args{:});
                 T0hat_jac = T0hat_jac * Jac1;
             end
+            
+            % Remove NaNs
+            T0hat(isnan(T0hat)) = 0;
+            T0hat_jac(isnan(T0hat_jac)) = 0;
 
             [Nx,Ny,N,n,Nf] = size(T0hat);
             T0hat_jac = reshape(full(T0hat_jac), Nx,Ny,N,n,Nf,[]);
