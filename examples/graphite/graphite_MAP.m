@@ -1,5 +1,5 @@
 function graphite_MAP(x0, options)
-data = load("graphite_data_stats_Nov4.mat");
+data = load("graphite_data_stats.mat");
 
 checkpointDir = "checkpoints";
 if ~exist(checkpointDir, 'dir')
