@@ -43,6 +43,8 @@ for i = 1:prod(sheetSize)
 
     if isscalar(sheetSize)
         subs = {i};
+    elseif isempty(sheetSize)
+        subs = {};
     else
         [subs{:}] = ind2sub(sheetSize,i);
     end
