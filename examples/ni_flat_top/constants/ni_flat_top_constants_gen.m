@@ -1,9 +1,26 @@
-clear; clc;
+% Setup prior log normal distribution and specify constant parameters.
 
-% Prior parameters?
-[mu_lnkf, sigma_lnkf] = mode_S_2_mu_sigma(15, 30, 0.95);
+clear; clc;
+%% Prior log normal distributions
+% Obtain log normal distributions such that the probability of X being on
+% the interval [mode/S,mode*S] is alpha, i.e. that 
+% alpha = P(mode/S < X < mode*S)
+
+% Set probability level
+alpha = 0.95;
+
+% Film thermal conductivity log normal mean and standard deviation
+mode_kf = 15; % Mode of film thermal conductivity (W/m/K)
+S_kf = 30; % Multiplication factor for film thermal conductivity mode
+[mu_lnkf, sigma_lnkf] = mode_S_2_mu_sigma(mode_kf, S_kf, alpha); % Get 
+% mean of ln(kf) and standard deviation of ln(kf) 
+% such that P(mode/S < kf < mode*S)
+
+% Substrate thermal conductivity log normal mean and standard deviation 
 mu_lnks = mu_lnkf; 
 sigma_lnks = sigma_lnkf;
+
+% Film heat capacity log normal mean and standard deviation
 [mu_lnCf, sigma_lnCf] = mode_S_2_mu_sigma(2.25, 2.5, 0.95);
 mu_lnCs = mu_lnCf; 
 sigma_lnCs = sigma_lnCf;
@@ -13,7 +30,7 @@ sigma_lnCs = sigma_lnCf;
 mu_lnkappaT = -2*mu_lnsigmaT; 
 sigma_lnkappaT = 2*sigma_lnsigmaT;
 
-% Constants
+%% Constants
 lnaf = log(72.4); % log optical absorption coefficient of film
 lnas = log(13.2e-6); % log optical absorption coefficient of substrate
 logitRf = -inf; % logit transformed optical reflectivity of the film
@@ -37,6 +54,12 @@ save("ni_flat_top_constants.mat", ...
 % end
 
 function [mu, sigma] = mode_S_2_mu_sigma(mode, S, alpha)
+% mode of X
+% S is a multiplication factor
+% alpha is a probability level, e.g 0.95 = alpha = P(mode/S < X < mode*S)
+% mu is the mean of log(X)
+% sigma is the standard deviation of log(X), such that 
+% alpha = P(mode/S < X < mode*S) holds
     sigma = get_logN_HDI_param(S=S, alpha=alpha);
     mu = log(mode) + sigma.^2;
 end
