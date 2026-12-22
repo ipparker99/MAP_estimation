@@ -14,8 +14,8 @@ lnas = log(13.2e-6);
 logitRf = -inf;
 logitRs = -inf;
 P = 1000;
-sx = 2;
-sy = 2;
+sx = 100;
+sy = 122;
 lnRth = -inf;
 
 save("isoisoex_constants.mat", ...
