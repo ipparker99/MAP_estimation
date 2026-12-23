@@ -20,14 +20,33 @@ S_kf = 30; % Multiplication factor for film thermal conductivity mode
 mu_lnks = mu_lnkf; 
 sigma_lnks = sigma_lnkf;
 
-% Film heat capacity log normal mean and standard deviation
-[mu_lnCf, sigma_lnCf] = mode_S_2_mu_sigma(2.25, 2.5, 0.95);
+% Film volumetric heat capacity log normal mean and standard deviation
+mode_Cf = 2.25; % J / cm^3 / K
+S_Cf = 2.5; % multiplicative factor for interval
+[mu_lnCf, sigma_lnCf] = mode_S_2_mu_sigma(mode_Cf, S_Cf, alpha);
+
+% Substrate volumetric heat capacity log normal mean and standard deviation
 mu_lnCs = mu_lnCf; 
 sigma_lnCs = sigma_lnCf;
+
+% Film thickness
+mode_hf = 0.145; % Mode of film thickness (um)
+S_hf = 1.07; % Multiplicative factor for interval
 [mu_lnhf, sigma_lnhf] = mode_S_2_mu_sigma(0.145, 1.07, 0.95);
-[mu_lnell, sigma_lnell] = mode_S_2_mu_sigma(300, 3, 0.95);
-[mu_lnsigmaT, sigma_lnsigmaT] = mode_S_2_mu_sigma(deg2rad(1), 10, 0.95);
-mu_lnkappaT = -2*mu_lnsigmaT; 
+
+% Length scale priors
+mode_ell = 300; % Length scale, units of temperature (K)
+S_lnell = 3; % Multiplicative factor for interval
+[mu_lnell, sigma_lnell] = mode_S_2_mu_sigma(300, 3, alpha);
+
+% sigmaT, another modeling error term?
+mode_sigmaT = deg2rad(1); % (deg)
+S_sigmaT = 10; % Multiplicative factor for interval
+[mu_lnsigmaT, sigma_lnsigmaT] = mode_S_2_mu_sigma(mode_sigmaT,...
+    S_sigmaT, alpha);
+
+% kappaT might be phase lag model-error concentration parameter
+mu_lnkappaT = -2*mu_lnsigmaT;
 sigma_lnkappaT = 2*sigma_lnsigmaT;
 
 %% Constants

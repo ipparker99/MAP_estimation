@@ -29,7 +29,7 @@ if nargin < 2 || isempty(x0)
     
     %% Initial Guess: x0 - Sample from Prior
     rng("shuffle");
-    consts = load("ni_constants.mat");
+    consts = load("ni_flat_top_constants.mat");
     lnkf = normrnd(consts.mu_lnkf, consts.sigma_lnkf, N, 1);
     lnCf = normrnd(consts.mu_lnCf, consts.sigma_lnCf, N, 1);
     lnhf = normrnd(consts.mu_lnhf, consts.sigma_lnhf, N, 1);
@@ -180,7 +180,7 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
     Nx = 160;
 
     %% PRIOR PARAMS
-    consts = load("ni_constants.mat");
+    consts = load("ni_flat_top_constants.mat");
     mu_lnkf        = consts.mu_lnkf        * ones(size(lnkf));
     sigma_lnkf     = consts.sigma_lnkf     * ones(size(lnkf));
     mu_lnCf        = consts.mu_lnCf        * ones(size(lnCf));
