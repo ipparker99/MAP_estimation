@@ -17,6 +17,8 @@ lnRth = consts.lnRth;
 sx = consts.sx;
 sy = consts.sy;
 P = consts.P;
+Nx = consts.Nx;
+Nx = 1600;
 
 % Experiment (f and Xprobe)
 experiment = load(statsfile,"f","Xprobe");
@@ -31,7 +33,6 @@ ref.interpolant = scatteredInterpolant(X, Y, ref.phase);
 ref.phase_interp = ref.interpolant(Xprobe(:,1),Xprobe(:,2));
 
 % Forward model call
-Nx = 160;
 x_max = calculate_x_max(lnks, lnCs, f, Xprobe);
 
 T0tilde = ForwardModel("iso", "iso", true).solve( ...
@@ -86,5 +87,5 @@ end
 function x_max = calculate_x_max(lnks, lnCs, f, Xprobe)
     Ds = exp(get_val(lnks)-get_val(lnCs)); % mm^2/s
     Lths = sqrt(reshape(Ds,1,1,[]) ./ pi ./ reshape(f,1,1,1,1,[])); % um
-    x_max = max(5*max(sqrt(sum(Xprobe.^2, 2))), 2*Lths);
+    x_max = max(5*max(sqrt(sum(Xprobe.^2, 2))), 10*Lths);
 end

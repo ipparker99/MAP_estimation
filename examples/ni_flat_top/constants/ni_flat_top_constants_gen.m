@@ -50,22 +50,25 @@ mu_lnkappaT = -2*mu_lnsigmaT;
 sigma_lnkappaT = 2*sigma_lnsigmaT;
 
 %% Constants
-lnaf = log(72.4); % log optical absorption coefficient of film
-lnas = log(13.2e-6); % log optical absorption coefficient of substrate
+lnaf = log(1E+06); % log optical absorption coefficient of film
+lnas = log(1E+06); % log optical absorption coefficient of substrate
 logitRf = -inf; % logit transformed optical reflectivity of the film
 logitRs = -inf; % logit transformed optical reflectivity of the substrate
 P = 1000; % Laser power (arbitrary units?)
-sx = 100; % Laser radius in x-direction (um)
-sy = 122; % Laser radius in y-direction (um)
+sx = 122; % Laser radius in x-direction (um)
+sy = 100; % Laser radius in y-direction (um)
 lnRth = -inf; % Log film/substrate thermal contact resitance, 
 % lnRth=-inf -> Rth = 0 
+
+% Solver settings
+Nx = 256; % Nx^2 number of grid points
 
 save("ni_flat_top_constants.mat", ...
     "mu_lnkf", "mu_lnks", "mu_lnCf", "mu_lnCs", "mu_lnhf", ...
     "mu_lnell", "mu_lnkappaT", ...
     "sigma_lnkf", "sigma_lnks", "sigma_lnCf", "sigma_lnCs", "sigma_lnhf", ...
     "sigma_lnell", "sigma_lnkappaT", ...
-    "lnaf", "lnas", "logitRf", "logitRs", "P", "sx", "sy", "lnRth");
+    "lnaf", "lnas", "logitRf", "logitRs", "P", "sx", "sy", "lnRth", "Nx");
 
 % function [mode, S] = mu_sigma_2_mode_S(mu, sigma, alpha)
 %     mode = exp(mu-sigma.^2);

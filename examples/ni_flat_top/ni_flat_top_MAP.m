@@ -181,7 +181,7 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
     T = data.T;
     f = data.f;
     Xprobe = data.Xprobe; 
-    Nx = 256;
+    
 
     %% PRIOR PARAMS
     consts = load("ni_flat_top_constants.mat");
@@ -240,6 +240,8 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
     if isempty(x_max)
         x_max = calculate_x_max(lnks, lnCs, f, Xprobe);
     end
+
+    Nx = consts.Nx;
 
     %% LIKELIHOOD
     % Ψ(ϕ|x)
