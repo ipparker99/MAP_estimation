@@ -73,6 +73,12 @@ plot([min(phase,[],"all"),0],[min(phase,[],"all"),0])
 xlabel("Observed phase (deg)")
 ylabel("Predicted phase (deg)")
 fontsize(18,"points")
+
+% Plot raw phase
+figure(4);
+clf;
+hold on
+scatter3(Xprobe(:,1), Xprobe(:,2), phase(:,1,1,1), 30, phase(:,1,1,1),'filled')
 end
 
 

@@ -6,6 +6,10 @@ if nargin < 3 || isempty(options)
         StepTolerance=1e-10, FunctionTolerance=1e-10, ...
         MaxFunctionEvaluations=100, Algorithm="quasi-newton", MaxIterations=100);
 end
+
+functionDir = fileparts(mfilename('fullpath'));
+cd(functionDir);
+
 data = load("ni_data_stats.mat");
 data.kappa_mu = data.kappa_mu{trialNum};
 data.mu = data.mu{trialNum};
@@ -177,7 +181,7 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
     T = data.T;
     f = data.f;
     Xprobe = data.Xprobe; 
-    Nx = 160;
+    Nx = 256;
 
     %% PRIOR PARAMS
     consts = load("ni_flat_top_constants.mat");
@@ -239,7 +243,7 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
 
     %% LIKELIHOOD
     % Ψ(ϕ|x)
-    T0tilde = ForwardModel("iso", "iso", true, true).solve( ...
+    T0tilde = ForwardModel("iso", "iso", false, true).solve( ...
         {lnkf}, {}, lnCf, lnaf, logitRf, lnhf, ...
         {lnks},  {},  lnCs, lnas, logitRs, [], ...
         lnRth, sx^2, sy^2, 0, P, f, x_max, Nx, Xprobe ...
