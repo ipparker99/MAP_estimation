@@ -177,14 +177,15 @@ function x_max = calculate_x_max(lnks, lnCs, f, Xprobe)
 end
 
 function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data, x_max)
-    %% DATA
-    T = data.T;
-    f = data.f;
+    
+    consts = load("ni_flat_top_constants.mat");
+    T = consts.T;
+    f = consts.f;
+    Nx = consts.Nx;
     Xprobe = data.Xprobe; 
     
 
     %% PRIOR PARAMS
-    consts = load("ni_flat_top_constants.mat");
     mu_lnkf        = consts.mu_lnkf        * ones(size(lnkf));
     sigma_lnkf     = consts.sigma_lnkf     * ones(size(lnkf));
     mu_lnCf        = consts.mu_lnCf        * ones(size(lnCf));
@@ -242,14 +243,12 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
         x_max = calculate_x_max(lnks, lnCs, f, Xprobe);
     end
 
-    Nx = consts.Nx;
-
     %% LIKELIHOOD
     % Ψ(ϕ|x)
     T0tilde = ForwardModel("iso", "iso", false, true).solve( ...
         {lnkf}, {}, lnCf, lnaf, logitRf, lnhf, ...
         {lnks},  {},  lnCs, lnas, logitRs, lnhs, ...
-        lnRth, sx^2, sy^2, 0, P, f, x_max, Nx, Xprobe ...
+        lnRth, sx, sy, 0, P, f, x_max, Nx, Xprobe ...
     );
     psi_nll = nll_phase(data.mu, phase(T0tilde), exp(lnkappaT), data.kappa_mu, true);
     

@@ -59,11 +59,12 @@ for i = 1:Ntrials
     sigmaD_hi{i}  = sigmaD_low{i} + randi(4);
     sigmaD_true{i} = deg2rad(unifrnd(sigmaD_low{i},sigmaD_hi{i},size(phase_ref)));
 
-    phi_true = phase_ref + normrnd(0,sigmaT_true{i},size(phase_ref));
-
+    % phi_true = phase_ref + normrnd(0,sigmaT_true{i},size(phase_ref));
+    sigma_small = 0.01; % (Radians)
+    
     phi_obs{i} = zeros([size(phase_ref), Nrep]);
     for j = 1:Nrep
-        phi_obs{i}(subs{:},j) = phi_true + normrnd(0,sigmaD_true{i},size(phi_true));
+        phi_obs{i}(subs{:},j) = phase_ref + normrnd(0, sigma_small,size(phase_ref));
     end
 end
 
