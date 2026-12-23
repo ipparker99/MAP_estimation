@@ -13,7 +13,6 @@ film_kC_idx = 1:2*num_T;
 sub_kC_idx = 2*num_T+2:4*num_T+1;
 
 
-
 % Correlation Matrices
 indx = false(size(map.hessian,1),1);
 indx([film_kC_idx, sub_kC_idx]) = true;
@@ -21,9 +20,15 @@ Sp = inv(schur_comp(map.hessian,indx));
 Sp = 0.5*(Sp+Sp.');
 corr_kC = corrcov(Sp);
 
+% 1 -- film thermal conductivity
+% 2 -- film volumetric heat capacity
+% 3 -- substrate thermal conductivity
+% 4 -- substrate volumetric heat capacity
 figure(1)
 clf
-heatmap(corr_kC)
+colLabels = {'k_f','C_f','k_s','C_s'};
+rowLabels = {'k_f','C_f','k_s','C_s'};
+heatmap(colLabels, rowLabels, corr_kC)
 clim([-1,1])
 colorbar
 
@@ -36,9 +41,13 @@ S_lnD = A*Sp*A.';
 corr_D = corrcov(S_lnD);
 
 % Plot diffusivity correlations
+% 1 -- film thermal diffusivity
+% 2 -- substrate thermal diffusivity
 figure(2);
 clf
-heatmap(corr_D)
+colLabels = {'D_f','D_s'};
+rowLabels = {'D_f','D_s'};
+heatmap(colLabels, rowLabels, corr_D)
 clim([-1,1])
 colorbar;
 end
