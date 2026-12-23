@@ -227,6 +227,7 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
     psi_lnkappaT = nln(lnkappaT, mu_lnkappaT, sigma_lnkappaT);
     
     %% OTHER DETERMINISTIC PARAMS
+    lnhs = consts.lnhs;
     lnaf = consts.lnaf;
     lnas = consts.lnas;
     logitRf = consts.logitRf;
@@ -247,7 +248,7 @@ function psi = nl_posterior(lnkf, lnCf, lnhf, lnks, lnCs, lnkappaT, lnell, data,
     % Ψ(ϕ|x)
     T0tilde = ForwardModel("iso", "iso", false, true).solve( ...
         {lnkf}, {}, lnCf, lnaf, logitRf, lnhf, ...
-        {lnks},  {},  lnCs, lnas, logitRs, [], ...
+        {lnks},  {},  lnCs, lnas, logitRs, lnhs, ...
         lnRth, sx^2, sy^2, 0, P, f, x_max, Nx, Xprobe ...
     );
     psi_nll = nll_phase(data.mu, phase(T0tilde), exp(lnkappaT), data.kappa_mu, true);

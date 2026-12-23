@@ -1,5 +1,5 @@
 % Replace with files I would like to visulize
-resultsfile = "ni_flat_top_MAP_results_004.mat";
+resultsfile = "ni_flat_top_MAP_results_005.mat";
 constfile = "ni_flat_top_constants.mat";
 statsfile = "ni_data_stats.mat";
 phasefile = "ni_lockin_ref_data.mat";

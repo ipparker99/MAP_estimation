@@ -9,6 +9,7 @@ lnCs = map.x(5);
 
 % Constants
 consts = load(constfile);
+lnhs = consts.lnhs;
 lnaf = consts.lnaf;
 lnas = consts.lnas;
 logitRf = consts.logitRf;
@@ -18,7 +19,7 @@ sx = consts.sx;
 sy = consts.sy;
 P = consts.P;
 Nx = consts.Nx;
-Nx = 1600;
+
 
 % Experiment (f and Xprobe)
 experiment = load(statsfile,"f","Xprobe");
@@ -35,10 +36,10 @@ ref.phase_interp = ref.interpolant(Xprobe(:,1),Xprobe(:,2));
 % Forward model call
 x_max = calculate_x_max(lnks, lnCs, f, Xprobe);
 
-T0tilde = ForwardModel("iso", "iso", true).solve( ...
+T0tilde = ForwardModel("iso", "iso", false, true).solve( ...
         {lnkf}, {}, lnCf, lnaf, logitRf, lnhf, ...
-        {lnks},  {},  lnCs, lnas, logitRs, [], ...
-        lnRth, sx^2, sy^2, 0, P, f, x_max, Nx, Xprobe ...
+        {lnks},  {},  lnCs, lnas, logitRs, lnhs, ...
+        lnRth, sx, sy, 0, P, f, x_max, Nx, Xprobe ...
     );
 
 phase = angle(T0tilde); % obtain phase of temperature
